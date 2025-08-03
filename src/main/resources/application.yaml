@@ -1,0 +1,13 @@
+ktor:
+  application:
+    modules:
+      - com.gustavo.ApplicationKt.module
+  deployment:
+    port: 8080
+db:
+  mongo:
+    user: ${MONGO_USER}
+    password: ${MONGO_PASSWORD}
+    host: ${MONGO_HOST}
+    database:
+      name : url-shortener-db

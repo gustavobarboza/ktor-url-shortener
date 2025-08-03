@@ -1,0 +1,228 @@
+openapi: "3.1.0"
+info:
+  title: "url_shortener_ktor API"
+  description: "url_shortener_ktor API"
+  version: "1.0.0"
+paths:
+  /mongo/collections:
+    get:
+      description: ""
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Collections"
+  /mongo/collections/{collection}:
+    delete:
+      description: ""
+      parameters:
+        - name: "collection"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "400":
+          description: "Bad Request"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+    post:
+      description: ""
+      parameters:
+        - name: "collection"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "400":
+          description: "Bad Request"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+        "201":
+          description: "Created"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+  /restaurants:
+    get:
+      description: ""
+      responses:
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Map_String"
+    post:
+      description: ""
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRestaurantRequest"
+        required: true
+      responses:
+        "201":
+          description: "Created"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+  /v1/short-url:
+    post:
+      description: ""
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShortUrlRequest"
+        required: true
+      responses:
+        "201":
+          description: "Created"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/Map_String"
+  /v1/short-url/{key}:
+    get:
+      description: ""
+      parameters:
+        - name: "key"
+          in: "path"
+          required: true
+          schema:
+            type: "string"
+      responses:
+        "400":
+          description: "Bad Request"
+          content:
+            '*/*':
+              schema:
+                type: "object"
+        "200":
+          description: "OK"
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ShortenedUrl"
+components:
+  schemas:
+    Map:
+      type: "object"
+      properties: { }
+    Map_String:
+      type: "string"
+    Collections:
+      type: "object"
+      properties:
+        collectionNames:
+          type: "array"
+          items:
+            type: "string"
+      required:
+        - "collectionNames"
+    Address:
+      type: "object"
+      properties:
+        building:
+          type: "string"
+        street:
+          type: "string"
+        zipcode:
+          type: "string"
+        coord:
+          type: "array"
+          items:
+            type: "number"
+            format: "double"
+      required:
+        - "building"
+        - "street"
+        - "zipcode"
+        - "coord"
+    Grade:
+      type: "object"
+      properties:
+        date:
+          type: "string"
+          format: "date-time"
+        grade:
+          type: "string"
+        score:
+          type: "integer"
+          format: "int32"
+      required:
+        - "date"
+        - "grade"
+        - "score"
+    CreateRestaurantRequest:
+      type: "object"
+      properties:
+        address:
+          $ref: "#/components/schemas/Address"
+        borough:
+          type: "string"
+        cuisine:
+          type: "string"
+        grades:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Grade"
+        name:
+          type: "string"
+      required:
+        - "address"
+        - "borough"
+        - "cuisine"
+        - "grades"
+        - "name"
+    ShortUrlRequest:
+      type: "object"
+      properties:
+        originalUrl:
+          type: "string"
+        expirationDate:
+          type: "string"
+          format: "date-time"
+          nullable: true
+      required:
+        - "originalUrl"
+    ObjectId:
+      type: "object"
+      properties:
+        timestamp:
+          type: "integer"
+          format: "int32"
+          nullable: true
+    ShortenedUrl:
+      type: "object"
+      properties:
+        id:
+          $ref: "#/components/schemas/ObjectId"
+        key:
+          type: "string"
+        originalUrl:
+          type: "string"
+        expirationDate:
+          type: "string"
+          format: "date-time"
+          nullable: true
+      required:
+        - "id"
+        - "key"
+        - "originalUrl"
